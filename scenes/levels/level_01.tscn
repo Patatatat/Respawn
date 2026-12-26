@@ -1,0 +1,135 @@
+[gd_scene load_steps=17 format=3 uid="uid://respawn_level_01"]
+
+[ext_resource type="Script" path="res://scripts/levels/level_controller.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/levels/graybox_backdrop.gd" id="2_backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/recording/action_recorder.gd" id="4_recorder"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/pressure_plate.tscn" id="5_plate"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/relay_switch.tscn" id="6_relay"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/gate.tscn" id="7_gate"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/hazard.tscn" id="8_hazard"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/exit_portal.tscn" id="9_exit"]
+
+[sub_resource type="RectangleShape2D" id="Shape_Floor"]
+size = Vector2(1280, 100)
+
+[sub_resource type="RectangleShape2D" id="Shape_Ceiling"]
+size = Vector2(1280, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_WallSide"]
+size = Vector2(40, 720)
+
+[sub_resource type="RectangleShape2D" id="Shape_StepPlatform"]
+size = Vector2(90, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_WallAboveA"]
+size = Vector2(24, 320)
+
+[sub_resource type="RectangleShape2D" id="Shape_MidPlatform"]
+size = Vector2(150, 18)
+
+[sub_resource type="RectangleShape2D" id="Shape_WallAboveB"]
+size = Vector2(24, 380)
+
+[node name="Level01" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("2_backdrop")
+
+[node name="WorldGeometry" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape2D" parent="WorldGeometry"]
+position = Vector2(640, 670)
+shape = SubResource("Shape_Floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="WorldGeometry"]
+position = Vector2(640, 20)
+shape = SubResource("Shape_Ceiling")
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldGeometry"]
+position = Vector2(20, 360)
+shape = SubResource("Shape_WallSide")
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldGeometry"]
+position = Vector2(1260, 360)
+shape = SubResource("Shape_WallSide")
+
+[node name="StepPlatform" type="CollisionShape2D" parent="WorldGeometry"]
+position = Vector2(515, 560)
+shape = SubResource("Shape_StepPlatform")
+
+[node name="WallAboveGateA" type="CollisionShape2D" parent="WorldGeometry"]
+position = Vector2(612, 200)
+shape = SubResource("Shape_WallAboveA")
+
+[node name="MidPlatform" type="CollisionShape2D" parent="WorldGeometry"]
+position = Vector2(760, 544)
+shape = SubResource("Shape_MidPlatform")
+
+[node name="WallAboveGateB" type="CollisionShape2D" parent="WorldGeometry"]
+position = Vector2(972, 230)
+shape = SubResource("Shape_WallAboveB")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(110, 590)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="PlateAlpha" parent="Interactables" instance=ExtResource("5_plate")]
+position = Vector2(280, 614)
+plate_id = "plate_alpha"
+accent_color = Color(0.176471, 0.831373, 0.74902, 1)
+label_text = "A"
+
+[node name="Hazard1" parent="Interactables" instance=ExtResource("8_hazard")]
+position = Vector2(380, 612)
+hazard_id = "hazard_1"
+hazard_width = 56.0
+hazard_height = 16.0
+
+[node name="GateA" parent="Interactables" instance=ExtResource("7_gate")]
+position = Vector2(612, 490)
+gate_id = "gate_a"
+gate_height = 260.0
+accent_color = Color(0.176471, 0.831373, 0.74902, 1)
+label_text = "A"
+
+[node name="RelaySwitch" parent="Interactables" instance=ExtResource("6_relay")]
+position = Vector2(760, 513)
+relay_id = "relay_exit"
+duration_ticks = 600
+accent_color = Color(0.0627451, 0.72549, 0.505882, 1)
+
+[node name="PlateBeta" parent="Interactables" instance=ExtResource("5_plate")]
+position = Vector2(760, 614)
+plate_id = "plate_beta"
+accent_color = Color(0.654902, 0.545098, 0.980392, 1)
+label_text = "B"
+
+[node name="Hazard2" parent="Interactables" instance=ExtResource("8_hazard")]
+position = Vector2(880, 612)
+hazard_id = "hazard_2"
+hazard_width = 56.0
+hazard_height = 16.0
+
+[node name="GateB" parent="Interactables" instance=ExtResource("7_gate")]
+position = Vector2(972, 520)
+gate_id = "gate_b"
+gate_height = 200.0
+accent_color = Color(0.654902, 0.545098, 0.980392, 1)
+label_text = "B"
+
+[node name="ExitPortal" parent="Interactables" instance=ExtResource("9_exit")]
+position = Vector2(1140, 580)
+requires_power = true
+
+[node name="Echoes" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(110, 590)
+
+[node name="ActionRecorder" type="Node" parent="."]
+script = ExtResource("4_recorder")

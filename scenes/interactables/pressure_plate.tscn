@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://respawn_pressure_plate"]
+
+[ext_resource type="Script" path="res://scripts/interactables/pressure_plate.gd" id="1_plate"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plate"]
+size = Vector2(72, 28)
+
+[node name="PressurePlate" type="Area2D"]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("1_plate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_plate")
