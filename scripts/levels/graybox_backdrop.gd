@@ -52,7 +52,7 @@ func _draw() -> void:
 	]), gate_b_powered, Color("#a78bfa"))
 
 	_draw_wire(PackedVector2Array([
-		Vector2(760, 513),
+		Vector2(760, 518),
 		Vector2(760, 448),
 		Vector2(1140, 448),
 		Vector2(1140, 540),
@@ -66,7 +66,7 @@ func _draw() -> void:
 		Rect2(1240, 0, 40, 720),    # Right Wall
 		Rect2(470, 550, 90, 20),    # StepPlatform
 		Rect2(600, 40, 24, 320),    # WallAboveGateA
-		Rect2(685, 535, 150, 18),   # MidPlatform
+		Rect2(700, 540, 140, 18),   # MidPlatform
 		Rect2(960, 40, 24, 380),    # WallAboveGateB
 	]
 	for block in solid_blocks:
@@ -76,7 +76,7 @@ func _draw() -> void:
 	# Floor top edge trim for high figure-ground readability
 	draw_line(Vector2(40, 620), Vector2(1240, 620), Color("#64748b"), 2.0)
 	draw_line(Vector2(470, 550), Vector2(560, 550), Color("#94a3b8"), 2.0)
-	draw_line(Vector2(685, 535), Vector2(835, 535), Color("#94a3b8"), 2.0)
+	draw_line(Vector2(700, 540), Vector2(840, 540), Color("#94a3b8"), 2.0)
 
 	# Spawn pad marker
 	draw_rect(Rect2(Vector2(86, 616), Vector2(48, 6)), Color("#38bdf8"), true)

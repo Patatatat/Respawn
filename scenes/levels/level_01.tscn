@@ -26,7 +26,7 @@ size = Vector2(90, 20)
 size = Vector2(24, 320)
 
 [sub_resource type="RectangleShape2D" id="Shape_MidPlatform"]
-size = Vector2(150, 18)
+size = Vector2(140, 18)
 
 [sub_resource type="RectangleShape2D" id="Shape_WallAboveB"]
 size = Vector2(24, 380)
@@ -66,7 +66,7 @@ position = Vector2(612, 200)
 shape = SubResource("Shape_WallAboveA")
 
 [node name="MidPlatform" type="CollisionShape2D" parent="WorldGeometry"]
-position = Vector2(760, 544)
+position = Vector2(770, 549)
 shape = SubResource("Shape_MidPlatform")
 
 [node name="WallAboveGateB" type="CollisionShape2D" parent="WorldGeometry"]
@@ -98,7 +98,7 @@ accent_color = Color(0.176471, 0.831373, 0.74902, 1)
 label_text = "A"
 
 [node name="RelaySwitch" parent="Interactables" instance=ExtResource("6_relay")]
-position = Vector2(760, 513)
+position = Vector2(760, 518)
 relay_id = "relay_exit"
 duration_ticks = 600
 accent_color = Color(0.0627451, 0.72549, 0.505882, 1)
