@@ -2,11 +2,12 @@
 
 A compact 2D action-puzzle platformer built with **Godot 4.8** and **GDScript**, where every death records your previous attempt and spawns a translucent **echo** that replays it—letting you cooperate with your past selves to solve switches, timed relays, and traversal hazards.
 
-> **Status**: Playable MVP graybox prototype (Chamber 01) with verified automated unit tests and a full headless physics E2E smoke test. Final art direction is **pending user selection via PlanVisual** — see [`docs/design-decisions.md`](docs/design-decisions.md).
+> **Status**: Playable MVP graybox prototype (Chamber 01) with verified automated unit tests and a full headless physics E2E smoke test. Three visual direction concepts are live on the [**PlanVisual board**](https://planitvisually.com/b/respawn) and are **pending user selection** — see [`docs/design-decisions.md`](docs/design-decisions.md).
 
 ## Public Links
 
 - **Landing Page (GitHub Pages)**: https://patatatat.github.io/Respawn/
+- **PlanVisual Design Board**: https://planitvisually.com/b/respawn
 - **Source Repository**: https://github.com/Patatatat/Respawn
 - **Project Brief**: [`Respawn.md`](Respawn.md)
 
@@ -101,11 +102,11 @@ Respawn/
 - [x] **M5**: Multi-echo flow, procedural SFX, accessible HUD, tutorial, pause menu, and completion modal.
 - [x] **M6**: Automated unit tests (122/122), real-physics headless E2E test (30/30), and documentation.
 - [x] **M7**: Static GitHub Pages landing page and GitHub Actions deployment workflow.
-- [ ] **Next (Awaiting User Approval)**: Connect PlanVisual MCP, choose final art direction, generate approved visual assets, add more chambers, and evaluate verified desktop/web exports.
+- [ ] **Next (Awaiting User Selection)**: Pick Option A / B / C (or leave feedback) on the [PlanVisual board](https://planitvisually.com/b/respawn), generate approved visual assets, add more chambers, and evaluate verified desktop/web exports.
 
 ## Known Limitations & Honest Notes
 
-- **Art Direction / PlanVisual**: PlanVisual MCP (`https://planitvisually.com/mcp`) was not connected during initial development, so no visual board was created and no final style was selected on the user's behalf. See [`docs/design-decisions.md`](docs/design-decisions.md) for connection instructions and three proposed visual directions.
+- **Art Direction / PlanVisual**: All three visual direction options and concept mockups are posted on the live [PlanVisual board](https://planitvisually.com/b/respawn) (`respawn`). No final style has been chosen on the user's behalf; see [`docs/design-decisions.md`](docs/design-decisions.md).
 - **No Binary Releases Yet**: Downloadable Windows/Linux builds and GitHub Releases are intentionally deferred until exported and verified on their target platforms.
 - **Web Export Not Yet Verified**: The project uses the `GL Compatibility` renderer to stay web-export friendly, but a Godot HTML5/WASM export has not yet been tested on GitHub Pages.
 - **Single MVP Chamber**: Only Chamber 01 is implemented to validate the core echo mechanic first.

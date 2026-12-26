@@ -4,30 +4,21 @@
 
 - **Selected Art Direction**: **Pending User Selection** (do not commit final art assets until chosen)
 - **Current Build Visuals**: Clean, clearly marked graybox / procedural placeholder geometry
-- **PlanVisual Integration**: **Not Connected in This Session**
+- **PlanVisual Integration**: **Connected** — Live board ready for your pick and feedback: https://planitvisually.com/b/respawn
 
 ---
 
-## PlanVisual Connection Status (Honest Report)
+## PlanVisual Board
 
-As required by the project brief, **PlanVisual** (`https://planitvisually.com/`) is the designated visual-planning and asset-generation workflow.
+- **Board URL**: https://planitvisually.com/b/respawn
+- **Board ID**: `respawn`
+- **Decision Key**: `art_direction`
+- **Options Posted With Concept Mockups**:
+  - `opt_scifi_lab` + `img_scifi_lab` — Option A: Bright Sci-Fi Calibration Facility *(recommended)*
+  - `opt_chronos_vault` + `img_chronos_vault` — Option B: Ruined Chronos Simulation Vault
+  - `opt_neon_wireframe` + `img_neon_wireframe` — Option C: Minimalist High-Contrast Neon Wireframe
 
-During initial setup in this environment:
-- No PlanVisual MCP tools were connected.
-- The `agy` CLI was not available on `PATH` in the shell environment.
-- No local MCP configuration entry for `planvisual` was found.
-
-**No visual board was fabricated, and no final art direction was chosen on the user's behalf.**
-
-### Exact Steps to Connect PlanVisual
-
-1. Run the documented Antigravity MCP command (where `agy` is installed), or add the URL via Antigravity's **MCP Servers** settings:
-   ```bash
-   agy mcp add --type http planvisual https://planitvisually.com/mcp
-   ```
-   Server URL: `https://planitvisually.com/mcp`
-2. Approve the browser sign-in / OAuth authorization prompt yourself (never paste credentials or tokens into project files).
-3. Once connected, create a dedicated **Respawn** board in PlanVisual, generate visual concept boards for the three options below, record the user's chosen direction here, and export only the assets needed for the active milestone.
+No option has been picked on your behalf. Once you select an option or leave notes/drawings on the board, the chosen direction and rationale will be recorded here while keeping rejected alternatives preserved on the PlanVisual board.
 
 ---
 
