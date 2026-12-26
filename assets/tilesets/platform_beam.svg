@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 24" width="128" height="24">
+  <defs>
+    <clipPath id="caution_clip">
+      <rect x="2" y="13" width="124" height="9"/>
+    </clipPath>
+  </defs>
+  <!-- Outer cel-shaded metallic-ceramic slab -->
+  <rect x="1" y="1" width="126" height="22" rx="3" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+  <!-- Top bright ceramic walk lip -->
+  <rect x="2" y="2" width="124" height="6" rx="1" fill="#f8fafc"/>
+  <rect x="2" y="8" width="124" height="5" fill="#94a3b8"/>
+  <!-- Lower caution stripe strip -->
+  <rect x="2" y="13" width="124" height="9" fill="#1e293b"/>
+  <g clip-path="url(#caution_clip)" fill="#f59e0b">
+    <polygon points="0,22 10,13 20,13 10,22"/>
+    <polygon points="20,22 30,13 40,13 30,22"/>
+    <polygon points="40,22 50,13 60,13 50,22"/>
+    <polygon points="60,22 70,13 80,13 70,22"/>
+    <polygon points="80,22 90,13 100,13 90,22"/>
+    <polygon points="100,22 110,13 120,13 110,22"/>
+    <polygon points="120,22 130,13 140,13 130,22"/>
+  </g>
+  <!-- Divider & crisp ink border -->
+  <line x1="2" y1="13" x2="126" y2="13" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="1" y="1" width="126" height="22" rx="3" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <!-- Rivets -->
+  <circle cx="8" cy="6" r="1.5" fill="#475569"/>
+  <circle cx="120" cy="6" r="1.5" fill="#475569"/>
+</svg>

@@ -7,6 +7,11 @@ var show_debug: bool = false
 var show_tutorial: bool = true
 var reduced_motion: bool = false
 
+const ICON_REC: Texture2D = preload("res://assets/ui/icon_rec.svg")
+const ICON_PLATE: Texture2D = preload("res://assets/ui/icon_plate.svg")
+const ICON_RELAY: Texture2D = preload("res://assets/ui/icon_relay.svg")
+const ICON_EXIT: Texture2D = preload("res://assets/ui/icon_exit.svg")
+
 var _toast_timer: float = 0.0
 var _rec_pulse: float = 0.0
 
@@ -46,52 +51,64 @@ func _build_ui() -> void:
 	# Top-left status bar (REC + Attempt + Echo slots)
 	var top_bar: PanelContainer = PanelContainer.new()
 	top_bar.position = Vector2(16, 48)
-	top_bar.add_theme_stylebox_override("panel", _make_box(Color(0.06, 0.09, 0.16, 0.88), Color("#334155")))
+	top_bar.add_theme_stylebox_override("panel", _make_box(Color(0.06, 0.09, 0.16, 0.94), Color("#0284c7")))
 	root.add_child(top_bar)
 
 	var top_h: HBoxContainer = HBoxContainer.new()
-	top_h.add_theme_constant_override("separation", 16)
+	top_h.add_theme_constant_override("separation", 14)
 	top_bar.add_child(top_h)
 
+	top_h.add_child(_make_icon(ICON_REC))
+
 	_rec_label = Label.new()
-	_rec_label.text = "● REC 00.0s"
+	_rec_label.text = "REC 00.0s"
 	_rec_label.add_theme_color_override("font_color", Color("#f87171"))
 	_rec_label.add_theme_font_size_override("font_size", 14)
 	top_h.add_child(_rec_label)
 
 	_attempt_label = Label.new()
 	_attempt_label.text = "ATTEMPT 1"
-	_attempt_label.add_theme_color_override("font_color", Color("#e2e8f0"))
+	_attempt_label.add_theme_color_override("font_color", Color("#f1f5f9"))
 	_attempt_label.add_theme_font_size_override("font_size", 14)
 	top_h.add_child(_attempt_label)
 
 	for i in range(3):
 		var el: Label = Label.new()
 		el.text = "E%d: EMPTY" % (i + 1)
-		el.add_theme_color_override("font_color", Color("#64748b"))
+		el.add_theme_color_override("font_color", Color("#94a3b8"))
 		el.add_theme_font_size_override("font_size", 13)
 		top_h.add_child(el)
 		_echo_labels.append(el)
 
-	# Top-right Objective tracker + control hint
+	# Top-right Objective tracker + icons
 	var obj_panel: PanelContainer = PanelContainer.new()
-	obj_panel.position = Vector2(820, 48)
-	obj_panel.custom_minimum_size = Vector2(444, 0)
-	obj_panel.add_theme_stylebox_override("panel", _make_box(Color(0.06, 0.09, 0.16, 0.88), Color("#334155")))
+	obj_panel.position = Vector2(790, 48)
+	obj_panel.custom_minimum_size = Vector2(474, 0)
+	obj_panel.add_theme_stylebox_override("panel", _make_box(Color(0.06, 0.09, 0.16, 0.94), Color("#0f172a")))
 	root.add_child(obj_panel)
+
+	var obj_h: HBoxContainer = HBoxContainer.new()
+	obj_h.alignment = BoxContainer.ALIGNMENT_CENTER
+	obj_h.add_theme_constant_override("separation", 8)
+	obj_panel.add_child(obj_h)
+
+	obj_h.add_child(_make_icon(ICON_PLATE))
+	obj_h.add_child(_make_icon(ICON_RELAY))
 
 	_obj_label = Label.new()
 	_obj_label.text = "Gate A: CLOSED  |  Gate B: CLOSED  |  Exit: LOCKED"
 	_obj_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_obj_label.add_theme_color_override("font_color", Color("#cbd5e1"))
+	_obj_label.add_theme_color_override("font_color", Color("#e2e8f0"))
 	_obj_label.add_theme_font_size_override("font_size", 13)
-	obj_panel.add_child(_obj_label)
+	obj_h.add_child(_obj_label)
+
+	obj_h.add_child(_make_icon(ICON_EXIT))
 
 	# Bottom control legend
 	var controls_panel: PanelContainer = PanelContainer.new()
 	controls_panel.position = Vector2(16, 676)
 	controls_panel.custom_minimum_size = Vector2(1248, 0)
-	controls_panel.add_theme_stylebox_override("panel", _make_box(Color(0.06, 0.09, 0.16, 0.88), Color("#334155"), 4))
+	controls_panel.add_theme_stylebox_override("panel", _make_box(Color(0.06, 0.09, 0.16, 0.94), Color("#1e293b"), 4))
 	root.add_child(controls_panel)
 
 	var controls_label: Label = Label.new()
@@ -174,6 +191,15 @@ func show_toast(message: String, tone: String = "info") -> void:
 	_toast_timer = 3.2
 
 
+func _make_icon(tex: Texture2D) -> TextureRect:
+	var tr: TextureRect = TextureRect.new()
+	tr.texture = tex
+	tr.custom_minimum_size = Vector2(18, 18)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	return tr
+
+
 func set_tutorial_visible(value: bool) -> void:
 	show_tutorial = value
 	if _tutorial_panel != null:
@@ -215,10 +241,10 @@ func update_from_snapshot(snap: Dictionary) -> void:
 			elif status == "DONE":
 				lbl.add_theme_color_override("font_color", Color("#94a3b8"))
 			else:
-				lbl.add_theme_color_override("font_color", Echo.SLOT_COLORS[i % Echo.SLOT_COLORS.size()])
+				lbl.add_theme_color_override("font_color", Echo.SLOT_COLORS[i % Echo.SLOT_COLORS.size()].lightened(0.32))
 		else:
 			lbl.text = "E%d: EMPTY" % (i + 1)
-			lbl.add_theme_color_override("font_color", Color("#64748b"))
+			lbl.add_theme_color_override("font_color", Color("#94a3b8"))
 
 	if show_debug and _debug_label != null:
 		var p_pos: Vector2 = snap.get("player_pos", Vector2.ZERO)

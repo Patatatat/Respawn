@@ -44,7 +44,7 @@
 
         <div class="demo-card" aria-label="Interactive schematic of Chamber 01">
           <div class="demo-header">
-            <span class="demo-title">Chamber 01 Interactive Schematic (Graybox MVP Concept — Not a Web Game Build)</span>
+            <span class="demo-title">Chamber 01 Interactive Schematic (Option A1 Visual Direction — Not a Web Game Build)</span>
             <div class="demo-controls">
               <button id="demo-play-btn" class="btn btn-small" type="button" aria-pressed="false">Pause Demo</button>
               <button id="reduced-motion-btn" class="btn btn-small" type="button" aria-pressed="false">Motion: Full</button>
@@ -129,22 +129,32 @@
 
     <section id="visual-directions">
       <div class="container">
-        <h2>Three Proposed Art Directions</h2>
+        <h2>Art Direction — Option A1 Selected</h2>
         <p class="section-intro">
-          The current build intentionally uses readable placeholder graybox geometry while awaiting final art selection via PlanVisual.
+          Finalized on PlanVisual after exploring three top-level concepts and three Option A rendering styles. The live Godot 4.8 build now ships original MIT-licensed cel-shaded vector SVGs matching this direction.
         </p>
+
+        <figure class="concept-showcase">
+          <img src="./assets/concept-a1.jpg" alt="Respawn Option A1 Crisp Cel-Shaded Vector Lab style sheet showing gameplay slice, runner and echo sprites, HUD icons, and split-R logo" width="960" height="540" loading="lazy">
+          <figcaption>
+            Approved PlanVisual concept sheet for <strong>Option A1: Crisp Cel-Shaded Vector Lab</strong> — modular ceramic lab panels, charcoal runner with glowing cyan visor, scanline holographic echoes (<code>E1</code>/<code>E2</code>), flat industrial HUD icons, and the bold split-<code>R</code> badge.
+          </figcaption>
+        </figure>
+
         <div class="grid-3">
-          <article class="card">
+          <article class="card card-selected">
+            <span class="step-num">SELECTED · A1</span>
             <div class="swatch-row" aria-hidden="true">
               <span class="swatch" style="background:#e2e8f0"></span>
               <span class="swatch" style="background:#0284c7"></span>
               <span class="swatch" style="background:#f59e0b"></span>
               <span class="swatch" style="background:#10b981"></span>
             </div>
-            <h3>Option A — Calibration Facility</h3>
-            <p>Bright ceramic test panels, cobalt glass conduits, amber caution stripes, and crisp holographic echo projections with scanlines.</p>
+            <h3>Option A1 — Crisp Cel-Shaded Vector Lab</h3>
+            <p>Bright ceramic test panels, amber caution stripes, cobalt signal conduits, solid charcoal runner vs. scanline echoes, and bold-inked vector HUD icons.</p>
           </article>
           <article class="card">
+            <span class="step-num" style="color:var(--muted)">ALTERNATIVE · B</span>
             <div class="swatch-row" aria-hidden="true">
               <span class="swatch" style="background:#2c3e35"></span>
               <span class="swatch" style="background:#b45309"></span>
@@ -155,6 +165,7 @@
             <p>Weathered moss-slate stone, oxidized brass machinery, warm lantern silhouettes, and translucent spirit echoes marked with roman numerals.</p>
           </article>
           <article class="card">
+            <span class="step-num" style="color:var(--muted)">ALTERNATIVE · C</span>
             <div class="swatch-row" aria-hidden="true">
               <span class="swatch" style="background:#090d16"></span>
               <span class="swatch" style="background:#22d3ee"></span>
@@ -165,8 +176,8 @@
             <p>High-contrast obsidian void with electric vector outlines, hollow double-stroked echo rings, and razor-sharp monoline HUD glyphs.</p>
           </article>
         </div>
-        <p class="pending-note">
-          <strong>Status: Pending User Selection.</strong> All three visual directions and generated concept mockups are live on the <a href="https://planitvisually.com/b/respawn"><strong>PlanVisual design board</strong></a> for review and feedback. No style has been committed on your behalf; full proposals are also documented in <a href="https://github.com/Patatatat/Respawn/blob/main/docs/design-decisions.md"><code>docs/design-decisions.md</code></a>.
+        <p class="selected-note">
+          <strong>Status: Finalized &amp; Integrated.</strong> Option A1 (under Option A: Bright Sci-Fi Calibration Facility) is locked in and integrated in Godot 4.8. All explored alternatives (<code>B</code>, <code>C</code>, <code>A2</code> Pixel Art, and <code>A3</code> Frosted Glass &amp; Bloom) remain preserved on the <a href="https://planitvisually.com/b/respawn"><strong>PlanVisual design board</strong></a> and documented in <a href="https://github.com/Patatatat/Respawn/blob/main/docs/design-decisions.md"><code>docs/design-decisions.md</code></a>.
         </p>
       </div>
     </section>

@@ -8,6 +8,8 @@ signal quit_requested()
 var _stats_label: Label
 var _replay_btn: Button
 
+const TEX_LOGO: Texture2D = preload("res://assets/ui/logo_respawn.svg")
+
 
 func _ready() -> void:
 	layer = 12
@@ -62,12 +64,24 @@ func _build_ui() -> void:
 	vbox.add_theme_constant_override("separation", 14)
 	panel.add_child(vbox)
 
+	var title_row: HBoxContainer = HBoxContainer.new()
+	title_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	title_row.add_theme_constant_override("separation", 12)
+	vbox.add_child(title_row)
+
+	var logo: TextureRect = TextureRect.new()
+	logo.texture = TEX_LOGO
+	logo.custom_minimum_size = Vector2(38, 38)
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	title_row.add_child(logo)
+
 	var title: Label = Label.new()
 	title.text = "CHAMBER 01 COMPLETE"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color", Color("#34d399"))
 	title.add_theme_font_size_override("font_size", 26)
-	vbox.add_child(title)
+	title_row.add_child(title)
 
 	_stats_label = Label.new()
 	_stats_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

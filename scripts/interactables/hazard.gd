@@ -7,6 +7,8 @@ extends Area2D
 @export var hazard_width: float = 56.0
 @export var hazard_height: float = 16.0
 
+const TEX_SPIKES: Texture2D = preload("res://assets/tilesets/hazard_plasma_spikes.svg")
+
 
 func _ready() -> void:
 	collision_layer = 16 # Layer 5: Hazards
@@ -35,21 +37,7 @@ func _on_body_entered(body: Node) -> void:
 func _draw() -> void:
 	var half_w: float = hazard_width * 0.5
 	var half_h: float = hazard_height * 0.5
-	var spike_count: int = maxi(2, int(hazard_width / 14.0))
-	var step_w: float = hazard_width / float(spike_count)
-
-	# Dark base bar
-	draw_rect(Rect2(Vector2(-half_w, half_h - 4.0), Vector2(hazard_width, 4.0)), Color("#7f1d1d"), true)
-
-	# Vivid red/orange spikes
-	for i in range(spike_count):
-		var x0: float = -half_w + float(i) * step_w
-		var x1: float = x0 + step_w
-		var xm: float = (x0 + x1) * 0.5
-		var pts: PackedVector2Array = PackedVector2Array([
-			Vector2(x0, half_h - 2.0),
-			Vector2(xm, -half_h),
-			Vector2(x1, half_h - 2.0),
-		])
-		draw_colored_polygon(pts, Color("#ef4444"))
-		draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2]]), Color("#fca5a5"), 1.2)
+	# Subtle heat glow rim behind spikes
+	draw_rect(Rect2(Vector2(-half_w + 2.0, half_h - 5.0), Vector2(hazard_width - 4.0, 5.0)), Color(0.94, 0.27, 0.27, 0.42), true)
+	# Option A1 cel-shaded plasma spike strip
+	draw_texture_rect(TEX_SPIKES, Rect2(Vector2(-half_w, -half_h - 2.0), Vector2(hazard_width, hazard_height + 4.0)), false)

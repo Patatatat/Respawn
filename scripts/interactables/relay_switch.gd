@@ -12,6 +12,9 @@ signal state_changed(is_active: bool)
 @export var duration_ticks: int = 600 # 10 seconds at 60 Hz
 @export var accent_color: Color = Color("#10b981")
 
+const TEX_IDLE: Texture2D = preload("res://assets/tilesets/relay_console_idle.svg")
+const TEX_ACTIVE: Texture2D = preload("res://assets/tilesets/relay_console_active.svg")
+
 var is_active: bool = false
 var remaining_ticks: int = 0
 var manual_tick: bool = false
@@ -116,30 +119,22 @@ func get_remaining_fraction() -> float:
 
 
 func _draw() -> void:
-	# Pedestal
-	draw_rect(Rect2(Vector2(-10.0, 4.0), Vector2(20.0, 18.0)), Color("#334155"), true)
-	draw_rect(Rect2(Vector2(-10.0, 4.0), Vector2(20.0, 18.0)), Color("#0f172a"), false, 1.5)
+	# Option A1 cel-shaded relay console sprite (grounded at y=+22 matching platform top)
+	var tex: Texture2D = TEX_ACTIVE if is_active else TEX_IDLE
+	draw_texture_rect(tex, Rect2(Vector2(-24.0, -32.0), Vector2(48.0, 54.0)), false)
 
-	# Console screen box
-	var box_col: Color = accent_color if is_active else Color("#475569")
-	draw_rect(Rect2(Vector2(-18.0, -24.0), Vector2(36.0, 28.0)), Color("#1e293b"), true)
-	draw_rect(Rect2(Vector2(-18.0, -24.0), Vector2(36.0, 28.0)), box_col, false, 2.0)
-
-	# Indicator bulb
-	var bulb_col: Color = accent_color if is_active else Color("#f59e0b")
-	draw_circle(Vector2(0.0, -10.0), 6.0, bulb_col)
-	if is_active:
-		draw_circle(Vector2(0.0, -10.0), 10.0, Color(accent_color.r, accent_color.g, accent_color.b, 0.28))
-
-	# Countdown bar when active
+	# High-contrast countdown bar & label pill
 	var font: Font = ThemeDB.fallback_font
 	if is_active:
-		var bar_w: float = 44.0
-		draw_rect(Rect2(Vector2(-bar_w * 0.5, -36.0), Vector2(bar_w, 6.0)), Color("#0f172a"), true)
-		draw_rect(Rect2(Vector2(-bar_w * 0.5, -36.0), Vector2(bar_w * get_remaining_fraction(), 6.0)), accent_color, true)
+		var bar_w: float = 48.0
+		draw_rect(Rect2(Vector2(-bar_w * 0.5 - 2.0, -54.0), Vector2(bar_w + 4.0, 20.0)), Color(0.06, 0.09, 0.16, 0.92), true)
 		var secs: float = float(remaining_ticks) / 60.0
-		draw_string(font, Vector2(-24.0, -40.0), "%.1fs" % secs, HORIZONTAL_ALIGNMENT_CENTER, 48.0, 10, accent_color)
+		draw_string(font, Vector2(-bar_w * 0.5, -43.0), "%.1fs" % secs, HORIZONTAL_ALIGNMENT_CENTER, bar_w, 10, accent_color.lightened(0.25))
+		draw_rect(Rect2(Vector2(-bar_w * 0.5, -40.0), Vector2(bar_w, 4.0)), Color("#334155"), true)
+		draw_rect(Rect2(Vector2(-bar_w * 0.5, -40.0), Vector2(bar_w * get_remaining_fraction(), 4.0)), accent_color, true)
 	elif _has_live_player_nearby():
-		draw_string(font, Vector2(-28.0, -34.0), "[E] RELAY", HORIZONTAL_ALIGNMENT_CENTER, 56.0, 10, Color("#fde047"))
+		draw_rect(Rect2(Vector2(-32.0, -50.0), Vector2(64.0, 15.0)), Color(0.06, 0.09, 0.16, 0.92), true)
+		draw_string(font, Vector2(-32.0, -39.0), "[E] RELAY", HORIZONTAL_ALIGNMENT_CENTER, 64.0, 10, Color("#fde047"))
 	else:
-		draw_string(font, Vector2(-28.0, -34.0), "RELAY", HORIZONTAL_ALIGNMENT_CENTER, 56.0, 9, Color("#94a3b8"))
+		draw_rect(Rect2(Vector2(-24.0, -49.0), Vector2(48.0, 14.0)), Color(0.06, 0.09, 0.16, 0.86), true)
+		draw_string(font, Vector2(-24.0, -39.0), "RELAY", HORIZONTAL_ALIGNMENT_CENTER, 48.0, 9, Color("#e2e8f0"))

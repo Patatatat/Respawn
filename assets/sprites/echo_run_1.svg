@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 96" width="64" height="96">
+  <path d="M34 36 L49 41 L54 34 L49 30 L45 36 L34 32 Z" fill="#ffffff" fill-opacity="0.45" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M26 55 L14 70 L6 82 L14 86 L23 73 L34 57 Z" fill="#ffffff" fill-opacity="0.45" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M26 32 Q37 29 46 35 L39 58 Q30 60 22 56 Z" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M31 55 L46 66 L52 84 L44 87 L39 71 L27 60 Z" fill="#ffffff" fill-opacity="0.55" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M43 85 L58 85 Q60 88 58 91 L43 91 Z" fill="#ffffff" fill-opacity="0.7" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M30 37 L18 48 L10 43 L14 38 L20 42 L28 33 Z" fill="#ffffff" fill-opacity="0.55" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="25" y="7" width="26" height="24" rx="11" fill="#ffffff" fill-opacity="0.62" stroke="#ffffff" stroke-width="2.4" transform="rotate(8 38 19)"/>
+  <rect x="37" y="17" width="12.5" height="6" rx="2.5" fill="#ffffff" fill-opacity="0.98" transform="rotate(8 43 20)"/>
+  <rect x="35.3" y="41.5" width="3" height="4.5" rx="1" fill="#ffffff" fill-opacity="0.95"/>
+  <!-- Holographic scanlines -->
+  <g stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.5">
+    <line x1="25" y1="16" x2="50" y2="16"/>
+    <line x1="24" y1="24" x2="51" y2="24"/>
+    <line x1="22" y1="36" x2="46" y2="36"/>
+    <line x1="20" y1="44" x2="45" y2="44"/>
+    <line x1="22" y1="52" x2="42" y2="52"/>
+    <line x1="16" y1="62" x2="44" y2="62"/>
+    <line x1="10" y1="72" x2="48" y2="72"/>
+    <line x1="6" y1="82" x2="52" y2="82"/>
+  </g>
+</svg>

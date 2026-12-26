@@ -11,6 +11,11 @@ signal landed()
 const BODY_WIDTH: float = 28.0
 const BODY_HEIGHT: float = 44.0
 
+const TEX_IDLE: Texture2D = preload("res://assets/sprites/runner_idle.svg")
+const TEX_RUN_1: Texture2D = preload("res://assets/sprites/runner_run_1.svg")
+const TEX_RUN_2: Texture2D = preload("res://assets/sprites/runner_run_2.svg")
+const TEX_JUMP: Texture2D = preload("res://assets/sprites/runner_jump.svg")
+
 var motor: CharacterMotor = CharacterMotor.new()
 var is_alive: bool = true
 var manual_step: bool = false
@@ -26,6 +31,7 @@ var _injected_input: Dictionary = {
 	"sacrifice_pressed": false,
 }
 var _pulse_time: float = 0.0
+var _anim_time: float = 0.0
 var _jump_pressed_edge: bool = false
 var _interact_pressed_edge: bool = false
 var _sacrifice_pressed_edge: bool = false
@@ -45,6 +51,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not reduced_motion:
 		_pulse_time += delta
+		if is_on_floor() and absf(velocity.x) > 12.0:
+			_anim_time += delta
+		else:
+			_anim_time = 0.0
 	# Latch edge-triggered inputs between fixed physics ticks so quick taps are not dropped
 	if not _use_injected_input and is_alive:
 		if Input.is_action_just_pressed("jump"):
@@ -180,39 +190,39 @@ func reset_to(spawn_pos: Vector2) -> void:
 
 
 func _draw() -> void:
-	var half_w: float = BODY_WIDTH * 0.5
 	var half_h: float = BODY_HEIGHT * 0.5
-	var body_rect: Rect2 = Rect2(Vector2(-half_w, -half_h), Vector2(BODY_WIDTH, BODY_HEIGHT))
 
-	# Subtle ground contact shadow when grounded
+	# Soft ground contact shadow when grounded
 	if is_on_floor():
-		draw_rect(Rect2(Vector2(-half_w - 2.0, half_h - 2.0), Vector2(BODY_WIDTH + 4.0, 4.0)), Color(0.22, 0.74, 0.97, 0.35))
+		draw_rect(Rect2(Vector2(-15.0, half_h - 2.0), Vector2(30.0, 5.0)), Color(0.06, 0.09, 0.16, 0.28), true)
 
-	# Outer glow frame (static when reduced_motion is active)
-	var glow_alpha: float = 0.28 if reduced_motion else (0.22 + 0.10 * sin(_pulse_time * 4.0))
-	draw_rect(body_rect.grow(3.0), Color(0.22, 0.74, 0.97, glow_alpha), false, 2.0)
+	# Choose Option A1 cel-shaded runner pose
+	var tex: Texture2D = TEX_IDLE
+	if not is_on_floor():
+		tex = TEX_JUMP
+	elif absf(velocity.x) > 12.0 and not reduced_motion:
+		tex = TEX_RUN_1 if (int(_anim_time / 0.13) % 2 == 0) else TEX_RUN_2
 
-	# Solid crisp live-player body (distinct from translucent echoes)
-	draw_rect(body_rect, Color("#f8fafc"), true)
-	draw_rect(body_rect, Color("#0f172a"), false, 2.0)
+	# Subtle ground-anchored cyan aura ring behind live player (static if reduced_motion)
+	var glow_alpha: float = 0.30 if reduced_motion else (0.24 + 0.10 * sin(_pulse_time * 4.0))
+	draw_circle(Vector2(0.0, -2.0), 21.0, Color(0.05, 0.65, 0.91, glow_alpha * 0.35))
 
-	# Visor strip indicating facing direction
-	var visor_x: float = 2.0 if motor.facing >= 0.0 else -half_w + 2.0
-	var visor_rect: Rect2 = Rect2(Vector2(visor_x, -half_h + 7.0), Vector2(10.0, 7.0))
-	draw_rect(visor_rect, Color("#0ea5e9"), true)
-	draw_rect(visor_rect, Color("#0c4a6e"), false, 1.0)
+	# Draw cel-shaded runner sprite flipped cleanly to facing direction
+	var flip_x: float = -1.0 if motor.facing < 0.0 else 1.0
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(flip_x, 1.0))
+	draw_texture_rect(tex, Rect2(Vector2(-19.0, -28.0), Vector2(38.0, 50.0)), false)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-	# Belt / core accent
-	draw_rect(Rect2(Vector2(-half_w + 4.0, 4.0), Vector2(BODY_WIDTH - 8.0, 4.0)), Color("#334155"), true)
-
-	# Overhead marker chevron to distinguish live player at a glance
+	# Crisp cel-shaded overhead marker chevron to distinguish live player immediately
 	var tri: PackedVector2Array = PackedVector2Array([
-		Vector2(-5.0, -half_h - 11.0),
-		Vector2(5.0, -half_h - 11.0),
-		Vector2(0.0, -half_h - 5.0),
+		Vector2(-6.0, -half_h - 15.0),
+		Vector2(6.0, -half_h - 15.0),
+		Vector2(0.0, -half_h - 7.0),
 	])
-	draw_colored_polygon(tri, Color("#38bdf8"))
+	draw_colored_polygon(tri, Color("#22d3ee"))
+	draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color("#0f172a"), 1.6)
 
 	if show_debug_label:
 		var font: Font = ThemeDB.fallback_font
-		draw_string(font, Vector2(-14.0, -half_h - 16.0), "LIVE", HORIZONTAL_ALIGNMENT_CENTER, 28.0, 10, Color("#38bdf8"))
+		draw_rect(Rect2(Vector2(-18.0, -half_h - 32.0), Vector2(36.0, 14.0)), Color(0.06, 0.09, 0.16, 0.88), true)
+		draw_string(font, Vector2(-18.0, -half_h - 21.0), "LIVE", HORIZONTAL_ALIGNMENT_CENTER, 36.0, 10, Color("#38bdf8"))

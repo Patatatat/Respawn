@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 28" width="96" height="28">
+  <!-- Soft active energy glow bar above depressed pad -->
+  <rect x="12" y="4" width="72" height="6" rx="3" fill="#ffffff" fill-opacity="0.55"/>
+  <!-- Depressed glowing pad -->
+  <rect x="8" y="11" width="80" height="7" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+  <path d="M36 12.5 L40 16 L44 12.5 M52 12.5 L56 16 L60 12.5" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Recessed dark housing base -->
+  <rect x="2" y="17" width="92" height="9" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="8" y1="21.5" x2="88" y2="21.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+</svg>

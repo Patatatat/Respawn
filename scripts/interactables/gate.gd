@@ -55,22 +55,35 @@ func _draw() -> void:
 	var rect: Rect2 = Rect2(Vector2(-half_w, -half_h), Vector2(gate_width, gate_height))
 
 	if is_open:
-		# Open frame outline so player sees the powered doorway
-		draw_rect(rect, Color(accent_color.r, accent_color.g, accent_color.b, 0.08), true)
-		draw_dashed_line(Vector2(-half_w, -half_h), Vector2(-half_w, half_h), Color(accent_color.r, accent_color.g, accent_color.b, 0.55), 1.5, 6.0)
-		draw_dashed_line(Vector2(half_w, -half_h), Vector2(half_w, half_h), Color(accent_color.r, accent_color.g, accent_color.b, 0.55), 1.5, 6.0)
-		# Retracted header cap
-		draw_rect(Rect2(Vector2(-half_w - 2.0, -half_h - 2.0), Vector2(gate_width + 4.0, 12.0)), accent_color, true)
+		# Open laser frame guide
+		draw_rect(rect, Color(accent_color.r, accent_color.g, accent_color.b, 0.10), true)
+		draw_dashed_line(Vector2(-half_w + 3.0, -half_h + 12.0), Vector2(-half_w + 3.0, half_h - 8.0), Color(accent_color.r, accent_color.g, accent_color.b, 0.55), 1.8, 6.0)
+		draw_dashed_line(Vector2(half_w - 3.0, -half_h + 12.0), Vector2(half_w - 3.0, half_h - 8.0), Color(accent_color.r, accent_color.g, accent_color.b, 0.55), 1.8, 6.0)
 	else:
-		# Closed solid energy/graybox barrier
-		draw_rect(rect, Color("#1e293b"), true)
-		draw_rect(rect, accent_color, false, 2.0)
-		# Diagonal hazard stripes
-		var y: float = -half_h + 10.0
-		var stripe_col: Color = Color(accent_color.r, accent_color.g, accent_color.b, 0.35)
-		while y < half_h - 6.0:
-			draw_line(Vector2(-half_w + 3.0, y), Vector2(half_w - 3.0, y + 10.0), stripe_col, 2.0)
-			y += 18.0
+		# Closed cel-shaded energy barrier with dual beam cores
+		draw_rect(rect, Color(accent_color.r, accent_color.g, accent_color.b, 0.24), true)
+		draw_rect(Rect2(Vector2(-half_w + 4.0, -half_h + 10.0), Vector2(5.0, gate_height - 18.0)), accent_color, true)
+		draw_rect(Rect2(Vector2(half_w - 9.0, -half_h + 10.0), Vector2(5.0, gate_height - 18.0)), accent_color, true)
+		draw_rect(Rect2(Vector2(-half_w + 5.5, -half_h + 10.0), Vector2(2.0, gate_height - 18.0)), Color(1.0, 1.0, 1.0, 0.72), true)
+		draw_rect(Rect2(Vector2(half_w - 7.5, -half_h + 10.0), Vector2(2.0, gate_height - 18.0)), Color(1.0, 1.0, 1.0, 0.72), true)
+		# Horizontal energy lock rungs
+		var y: float = -half_h + 26.0
+		while y < half_h - 16.0:
+			draw_line(Vector2(-half_w + 3.0, y), Vector2(half_w - 3.0, y), Color(accent_color.r, accent_color.g, accent_color.b, 0.85), 2.0)
+			y += 26.0
+		draw_rect(rect, Color("#0f172a"), false, 2.0)
 
+	# Heavy emitter header & footer housings
+	var header: Rect2 = Rect2(Vector2(-half_w - 4.0, -half_h - 2.0), Vector2(gate_width + 8.0, 14.0))
+	var footer: Rect2 = Rect2(Vector2(-half_w - 4.0, half_h - 10.0), Vector2(gate_width + 8.0, 10.0))
+	draw_rect(header, Color("#1e293b"), true)
+	draw_rect(header, Color("#0f172a"), false, 2.2)
+	draw_rect(Rect2(Vector2(-half_w, -half_h + 7.0), Vector2(gate_width, 3.0)), accent_color, true)
+	draw_rect(footer, Color("#334155"), true)
+	draw_rect(footer, Color("#0f172a"), false, 2.2)
+
+	# High-contrast label badge
 	var font: Font = ThemeDB.fallback_font
-	draw_string(font, Vector2(-14.0, -half_h - 8.0), label_text, HORIZONTAL_ALIGNMENT_CENTER, 28.0, 11, accent_color)
+	draw_rect(Rect2(Vector2(-12.0, -half_h - 20.0), Vector2(24.0, 15.0)), Color(0.06, 0.09, 0.16, 0.92), true)
+	draw_rect(Rect2(Vector2(-12.0, -half_h - 20.0), Vector2(24.0, 15.0)), accent_color, false, 1.5)
+	draw_string(font, Vector2(-12.0, -half_h - 9.0), label_text, HORIZONTAL_ALIGNMENT_CENTER, 24.0, 10, accent_color.lightened(0.28))

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 28" width="96" height="28">
+  <!-- Raised white/tintable pad -->
+  <rect x="8" y="6" width="80" height="12" rx="3" fill="#ffffff" fill-opacity="0.88" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="11" y="8" width="74" height="4" rx="1" fill="#ffffff" fill-opacity="0.98"/>
+  <!-- Dual down-chevron stencil -->
+  <path d="M36 9.5 L40 14 L44 9.5 M52 9.5 L56 14 L60 9.5" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Recessed dark housing base -->
+  <rect x="2" y="17" width="92" height="9" rx="2" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="6" y1="20" x2="90" y2="20" stroke="#64748b" stroke-width="1.5"/>
+</svg>

@@ -358,6 +358,42 @@ section h2 {
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
+.card-selected {
+  border-color: var(--accent-live);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 10px 26px rgba(2, 132, 199, 0.14);
+}
+
+.concept-showcase {
+  margin: 0 0 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.concept-showcase img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.concept-showcase figcaption {
+  padding: 0.85rem 1.15rem;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.selected-note {
+  margin-top: 1.15rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--accent-exit);
+  background: rgba(16, 185, 129, 0.10);
+  border-radius: 0 8px 8px 0;
+  color: #d1fae5;
+  font-size: 0.92rem;
+}
+
 .pending-note {
   margin-top: 1.15rem;
   padding: 0.9rem 1.1rem;

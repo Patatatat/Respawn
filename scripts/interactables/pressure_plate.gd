@@ -13,6 +13,9 @@ signal state_changed(is_active: bool)
 @export var accent_color: Color = Color("#2dd4bf")
 @export var label_text: String = "A"
 
+const TEX_IDLE: Texture2D = preload("res://assets/tilesets/pressure_plate_idle.svg")
+const TEX_ACTIVE: Texture2D = preload("res://assets/tilesets/pressure_plate_active.svg")
+
 var is_active: bool = false
 var _occupants: Array[Node2D] = []
 
@@ -98,21 +101,16 @@ func get_occupant_count() -> int:
 
 func _draw() -> void:
 	var half_w: float = plate_width * 0.5
-	# Base housing recessed into floor
-	draw_rect(Rect2(Vector2(-half_w - 4.0, 0.0), Vector2(plate_width + 8.0, 6.0)), Color("#334155"), true)
-	draw_rect(Rect2(Vector2(-half_w - 4.0, 0.0), Vector2(plate_width + 8.0, 6.0)), Color("#0f172a"), false, 1.5)
+	var draw_w: float = plate_width + 12.0
+	var tex: Texture2D = TEX_ACTIVE if is_active else TEX_IDLE
+	var tint: Color = accent_color if is_active else accent_color.darkened(0.28)
+	draw_texture_rect(tex, Rect2(Vector2(-half_w - 6.0, -16.0), Vector2(draw_w, 24.0)), false, tint)
 
-	# Moving top plate (depressed when active)
-	var top_y: float = -3.0 if is_active else -9.0
-	var top_h: float = 4.0 if is_active else 9.0
-	var fill_col: Color = accent_color if is_active else accent_color.darkened(0.55)
-	draw_rect(Rect2(Vector2(-half_w, top_y), Vector2(plate_width, top_h)), fill_col, true)
-	draw_rect(Rect2(Vector2(-half_w, top_y), Vector2(plate_width, top_h)), accent_color if is_active else Color("#475569"), false, 1.5)
-
-	# Glow strip when active
+	# Active glow lip highlight
 	if is_active:
-		draw_rect(Rect2(Vector2(-half_w + 4.0, top_y - 3.0), Vector2(plate_width - 8.0, 3.0)), Color(accent_color.r, accent_color.g, accent_color.b, 0.45), true)
+		draw_rect(Rect2(Vector2(-half_w + 4.0, -6.0), Vector2(plate_width - 8.0, 3.0)), Color(accent_color.r, accent_color.g, accent_color.b, 0.55), true)
 
-	# Label badge on base
+	# High-contrast dark label pill on floor lip
 	var font: Font = ThemeDB.fallback_font
-	draw_string(font, Vector2(-20.0, 22.0), "PLATE %s" % label_text, HORIZONTAL_ALIGNMENT_CENTER, 40.0, 9, accent_color if is_active else Color("#94a3b8"))
+	draw_rect(Rect2(Vector2(-24.0, 12.0), Vector2(48.0, 14.0)), Color(0.06, 0.09, 0.16, 0.90), true)
+	draw_string(font, Vector2(-24.0, 22.0), "PLATE %s" % label_text, HORIZONTAL_ALIGNMENT_CENTER, 48.0, 9, accent_color.lightened(0.25) if is_active else Color("#e2e8f0"))

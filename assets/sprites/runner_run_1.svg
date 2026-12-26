@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 96" width="64" height="96">
+  <!-- Back arm swinging forward -->
+  <path d="M34 36 L49 41 L54 34 L49 30 L45 36 L34 32 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Back leg pushing off -->
+  <path d="M26 55 L14 70 L6 82 L14 86 L23 73 L34 57 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M3 80 L15 86 L12 91 L1 85 Z" fill="#0f172a" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Leaning torso -->
+  <path d="M26 32 Q37 29 46 35 L39 58 Q30 60 22 56 Z" fill="#334155" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M28 34 Q36 32 42 36 L40 43 L27 42 Z" fill="#475569"/>
+  <rect x="23" y="51" width="16" height="6" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2" transform="rotate(10 31 54)"/>
+  <rect x="34" y="40" width="5.5" height="7" rx="1.8" fill="#0f172a"/>
+  <rect x="35.3" y="41.5" width="2.8" height="4" rx="1" fill="#22d3ee"/>
+  <!-- Front leg reaching forward -->
+  <path d="M31 55 L46 66 L52 84 L44 87 L39 71 L27 60 Z" fill="#334155" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M43 85 L58 85 Q60 88 58 91 L43 91 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="45" y1="85" x2="55" y2="85" stroke="#38bdf8" stroke-width="1.5"/>
+  <!-- Front arm swinging back -->
+  <path d="M30 37 L18 48 L10 43 L14 38 L20 42 L28 33 Z" fill="#334155" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="10" cy="40" r="3.5" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+  <!-- Helmet leaning forward -->
+  <rect x="25" y="7" width="26" height="24" rx="11" fill="#334155" stroke="#0f172a" stroke-width="2.6" transform="rotate(8 38 19)"/>
+  <path d="M30 12 Q39 9 46 14" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="35" y="15" width="16" height="10" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="1.8" transform="rotate(8 43 20)"/>
+  <rect x="37" y="17" width="12.5" height="6" rx="2.5" fill="#22d3ee" transform="rotate(8 43 20)"/>
+  <path d="M39 18.5 L47 19.5" stroke="#cffafe" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="23" y="16" width="5" height="8" rx="2" fill="#475569" stroke="#0f172a" stroke-width="2" transform="rotate(8 25 20)"/>
+</svg>

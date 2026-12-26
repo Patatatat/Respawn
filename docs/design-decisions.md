@@ -2,10 +2,9 @@
 
 ## Status
 
-- **Base Art Direction**: **Option A — Bright Sci-Fi Calibration Facility** *(selected by user)*
-- **Rendering Style Pass (`scifi_style_pass`)**: **Option A1 — Crisp Cel-Shaded Vector Lab** *(picked by user on PlanVisual board; plan kept open for final confirmation after viewing the newly attached A1 & A2 style sheets before generating production Godot assets)*
-- **Current Build Visuals**: Clean, clearly marked graybox / procedural placeholder geometry
-- **PlanVisual Integration**: **Connected** — Live board ready for your sub-option pick and feedback: https://planitvisually.com/b/respawn
+- **Selected & Implemented Art Direction**: **Option A1 — Crisp Cel-Shaded Vector Lab** *(under Option A: Bright Sci-Fi Calibration Facility; confirmed by user)*
+- **PlanVisual Integration**: **Finalized** (`done_a1_cel_vector`, `seq: 78`) — Board preserved with all explored alternatives: https://planitvisually.com/b/respawn
+- **Current Build Visuals**: Original MIT-licensed Option A1 cel-shaded vector SVGs integrated across Chamber 01, player, echoes, interactables, HUD, menus, and the GitHub Pages landing page (zero physics/hitbox changes)
 
 ---
 
@@ -17,12 +16,12 @@
   - `opt_scifi_lab` + `img_scifi_lab` — Option A: Bright Sci-Fi Calibration Facility *(selected base direction)*
   - `opt_chronos_vault` + `img_chronos_vault` — Option B: Ruined Chronos Simulation Vault *(preserved alternative)*
   - `opt_neon_wireframe` + `img_neon_wireframe` — Option C: Minimalist High-Contrast Neon Wireframe *(preserved alternative)*
-- **Active Sub-Decision Key (`scifi_style_pass`, under `opt_scifi_lab`)** — **Option A1 (`opt_a1_cel_vector`) picked by user — plan kept open awaiting final confirmation**:
-  - `opt_a1_cel_vector` + `img_a1_cel_vector` — Option A1: Crisp Cel-Shaded Vector Lab *(picked by user; recommended)*
+- **Active Sub-Decision Key (`scifi_style_pass`, under `opt_scifi_lab`)** — **Finalized (`done_a1_cel_vector`, `seq: 78`) — Option A1 confirmed by user**:
+  - `opt_a1_cel_vector` + `img_a1_cel_vector` — Option A1: Crisp Cel-Shaded Vector Lab *(selected & implemented)*
   - `opt_a2_pixel_art` + `img_a2_pixel_art` — Option A2: High-Craft 32px Sci-Fi Pixel Art *(preserved alternative)*
   - `opt_a3_painted_lit` + `img_a3_painted_lit` — Option A3: Soft-Shaded Frosted Glass & Bloom Lab *(preserved alternative)*
 
-You picked Option A1 on the PlanVisual board (which arrived right before the A1 and A2 style-sheet images finished attaching). The PlanVisual plan remains open so you can review all three attached variant sheets (`img_a1_cel_vector`, `img_a2_pixel_art`, `img_a3_painted_lit`) and confirm before we close the plan and generate production Godot assets.
+All rejected and alternative directions (`B`, `C`, `A2`, `A3`) remain preserved on the PlanVisual board alongside the final `done_a1_cel_vector` summary card.
 
 ---
 
@@ -74,8 +73,21 @@ These three directions are intentionally distinct in tone, palette, silhouette, 
 
 ---
 
-## Asset & Placeholder Policy
+## Asset Inventory & License Policy
 
-- Current MVP uses 100% original procedural graybox geometry drawn via GDScript `_draw()` and procedural 16-bit PCM audio generated at runtime in `scripts/audio/sfx_manager.gd`.
-- No copyrighted, ripped, or unlicensed third-party assets are included anywhere in the repository.
-- Once an art direction is selected and PlanVisual is connected, generated assets will be placed in organized `assets/` subdirectories with origin and license notes recorded in `README.md`.
+All visual assets below are original works crafted to match the approved **PlanVisual Option A1 (Crisp Cel-Shaded Vector Lab)** style sheet and licensed under the repository **MIT License** (`LICENSE`). No copyrighted, ripped, or unlicensed third-party assets are included anywhere in the repository.
+
+| Folder / File | Count & Format | Origin & Purpose | License |
+| --- | --- | --- | --- |
+| `assets/sprites/runner_{idle,run_1,run_2,jump}.svg` | 4 SVGs (`64×96`) | Articulated charcoal test-rig runner with glowing cyan visor & bold `#0f172a` ink outline | MIT |
+| `assets/sprites/echo_{idle,run_1,run_2,jump}.svg` | 4 SVGs (`64×96`) | Translucent scanline holographic silhouettes tinted per slot (`E1` teal, `E2` violet, `E3` amber; `DESYNC` gold) | MIT |
+| `assets/tilesets/ceramic_wall_tile.svg` | 1 SVG (`64×64`) | Modular off-white ceramic chamber wall panel with bevels & corner bolts | MIT |
+| `assets/tilesets/platform_beam.svg` | 1 SVG (`128×24`) | Beveled ceramic-steel platform slab with amber/charcoal caution stripe lip | MIT |
+| `assets/tilesets/pressure_plate_{idle,active}.svg` | 2 SVGs (`96×28`) | Tintable steel floor pressure plates with dual down-chevron stencil | MIT |
+| `assets/tilesets/relay_console_{idle,active}.svg` | 2 SVGs (`64×72`) | Twin-prong relay console (amber standby vs. emerald active broadcast) | MIT |
+| `assets/tilesets/hazard_plasma_spikes.svg` | 1 SVG (`112×32`) | Armored trench housing with 4 cel-shaded red-orange plasma teeth | MIT |
+| `assets/tilesets/exit_portal_{locked,open}.svg` | 2 SVGs (`80×104`) | Calibration doorway arch (ribbed blast shutter vs. concentric emerald vortex) | MIT |
+| `assets/ui/logo_respawn.svg` | 1 SVG (`64×64`) | Bold geometric split-`R` emblem (also used as `project.godot` icon & `site/assets/logo.svg`) | MIT |
+| `assets/ui/icon_{rec,plate,relay,hazard,exit}.svg` | 5 SVGs (`32×32`) | Flat industrial bold-inked HUD icons | MIT |
+| `site/assets/concept-a1.jpg` | 1 JPEG (`960×540`) | Approved PlanVisual Option A1 concept sheet for the GitHub Pages landing page | MIT |
+| `scripts/audio/sfx_manager.gd` | Procedural PCM | Runtime-synthesized 16-bit PCM SFX with mute support | MIT |

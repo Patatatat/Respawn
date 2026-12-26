@@ -2,7 +2,7 @@
 
 A compact 2D action-puzzle platformer built with **Godot 4.8** and **GDScript**, where every death records your previous attempt and spawns a translucent **echo** that replays it—letting you cooperate with your past selves to solve switches, timed relays, and traversal hazards.
 
-> **Status**: Playable MVP graybox prototype (Chamber 01) with verified automated unit tests and a full headless physics E2E smoke test. Three visual direction concepts are live on the [**PlanVisual board**](https://planitvisually.com/b/respawn) and are **pending user selection** — see [`docs/design-decisions.md`](docs/design-decisions.md).
+> **Status**: Playable Chamber 01 prototype styled in **Option A1: Crisp Cel-Shaded Vector Lab** (selected on the [**PlanVisual board**](https://planitvisually.com/b/respawn) — see [`docs/design-decisions.md`](docs/design-decisions.md)), with verified automated unit tests and a full headless physics E2E smoke test.
 
 ## Public Links
 
@@ -72,6 +72,10 @@ Respawn/
 ├── project.godot
 ├── LICENSE
 ├── Respawn.md
+├── assets/
+│   ├── sprites/         # Option A1 runner & holographic echo SVGs (idle/run/jump)
+│   ├── tilesets/        # Ceramic wall tile, caution beam, plates, relays, spikes, portal SVGs
+│   └── ui/              # Split-R logo and flat industrial HUD icon SVGs
 ├── scenes/
 │   ├── main/            # App shell wiring level, audio, HUD, and menus
 │   ├── player/          # Live player scene
@@ -101,12 +105,13 @@ Respawn/
 - [x] **M4**: Interactive mechanisms and solvable cooperative graybox Chamber 01.
 - [x] **M5**: Multi-echo flow, procedural SFX, accessible HUD, tutorial, pause menu, and completion modal.
 - [x] **M6**: Automated unit tests (122/122), real-physics headless E2E test (30/30), and documentation.
+- [x] **M6B**: Finalized **Option A1 (Crisp Cel-Shaded Vector Lab)** on PlanVisual, created 23 original MIT-licensed SVG assets, integrated visuals across Chamber 01 and HUD without altering deterministic physics, and refreshed the GitHub Pages landing page with the approved concept sheet.
 - [x] **M7**: Static GitHub Pages landing page and GitHub Actions deployment workflow.
-- [ ] **Next (Awaiting User Selection)**: Pick Option A / B / C (or leave feedback) on the [PlanVisual board](https://planitvisually.com/b/respawn), generate approved visual assets, add more chambers, and evaluate verified desktop/web exports.
+- [ ] **Next Recommended Milestone**: Chamber 02+ puzzle progression building on the verified Option A1 asset kit, and evaluating verified Windows/Linux desktop exports (plus optional Godot web export testing).
 
 ## Known Limitations & Honest Notes
 
-- **Art Direction / PlanVisual**: All three visual direction options and concept mockups are posted on the live [PlanVisual board](https://planitvisually.com/b/respawn) (`respawn`). No final style has been chosen on the user's behalf; see [`docs/design-decisions.md`](docs/design-decisions.md).
+- **Art Direction / PlanVisual**: **Option A1 — Crisp Cel-Shaded Vector Lab** is finalized on the [PlanVisual board](https://planitvisually.com/b/respawn) (`done_a1_cel_vector`), with all explored alternatives preserved on the board and documented in [`docs/design-decisions.md`](docs/design-decisions.md).
 - **No Binary Releases Yet**: Downloadable Windows/Linux builds and GitHub Releases are intentionally deferred until exported and verified on their target platforms.
 - **Web Export Not Yet Verified**: The project uses the `GL Compatibility` renderer to stay web-export friendly, but a Godot HTML5/WASM export has not yet been tested on GitHub Pages.
 - **Single MVP Chamber**: Only Chamber 01 is implemented to validate the core echo mechanic first.
@@ -116,11 +121,12 @@ Respawn/
 
 | Component | License | Notes |
 | --- | --- | --- |
-| Respawn source code & procedural assets | MIT | Original work (`LICENSE`) |
+| Respawn source code & procedural audio | MIT | Original work (`LICENSE`) |
+| Option A1 vector SVGs (`assets/`) & concept sheet | MIT | Original cel-shaded vector assets matching approved PlanVisual style sheet |
 | Godot Engine 4.8 | MIT | Runtime/editor dependency (not vendored) |
 | GitHub Pages landing page (`site/`) | MIT | Vanilla HTML/CSS/JS, zero external dependencies |
 
-No third-party sprites, fonts, audio clips, analytics, or paid APIs are bundled.
+No ripped/unlicensed third-party sprites, fonts, audio clips, analytics, or paid APIs are bundled.
 
 ## Contributing
 

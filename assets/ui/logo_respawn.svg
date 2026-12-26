@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Respawn Logo">
+  <!-- Rounded light-ceramic badge with bold Option A1 ink border -->
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+  <rect x="6" y="6" width="52" height="6" rx="4" fill="#e2e8f0"/>
+  <!-- Echo 2 offset R shadow (Violet) -->
+  <path d="M15 48 V16 H29 C35 16 39 19.5 39 25 C39 29.3 36.5 32.4 32.8 33.4 L40 48 H33 L26.8 34.4 H21.5 V48 Z M21.5 29 H28.3 C31.1 29 32.8 27.6 32.8 25.1 C32.8 22.6 31.1 21.3 28.3 21.3 H21.5 Z" fill="#a78bfa" fill-opacity="0.45"/>
+  <!-- Echo 1 offset R shadow (Cobalt/Teal) -->
+  <path d="M19 48 V16 H33 C39 16 43 19.5 43 25 C43 29.3 40.5 32.4 36.8 33.4 L44 48 H37 L30.8 34.4 H25.5 V48 Z M25.5 29 H32.3 C35.1 29 36.8 27.6 36.8 25.1 C36.8 22.6 35.1 21.3 32.3 21.3 H25.5 Z" fill="#0284c7" fill-opacity="0.72"/>
+  <!-- Foreground bold geometric split-R -->
+  <path d="M23 48 V16 H37 C43.2 16 47.2 19.5 47.2 25 C47.2 29.4 44.6 32.5 40.8 33.5 L48.2 48 H40.8 L34.4 34.5 H29.5 V48 Z M29.5 29 H36.2 C39.1 29 40.8 27.6 40.8 25.1 C40.8 22.6 39.1 21.3 36.2 21.3 H29.5 Z" fill="#0f172a"/>
+  <!-- Crisp cyan visor slash across the R split -->
+  <path d="M20 31.5 L49 31.5" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Emerald calibration baseline -->
+  <line x1="15" y1="53.5" x2="49" y2="53.5" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="49" cy="53.5" r="2.6" fill="#10b981" stroke="#0f172a" stroke-width="1"/>
+</svg>

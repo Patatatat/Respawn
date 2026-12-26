@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 104" width="80" height="104">
+  <!-- Heavy ceramic doorway arch -->
+  <path d="M8 100 L8 22 Q8 8 22 8 L58 8 Q72 8 72 22 L72 100 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Lit emerald header plaque -->
+  <rect x="20" y="13" width="40" height="12" rx="3" fill="#065f46" stroke="#0f172a" stroke-width="2"/>
+  <rect x="24" y="16" width="32" height="6" rx="2" fill="#34d399"/>
+  <!-- Portal recess & luminous concentric emerald vortex -->
+  <rect x="16" y="30" width="48" height="70" rx="2" fill="#064e3b" stroke="#0f172a" stroke-width="2.5"/>
+  <ellipse cx="40" cy="65" rx="21" ry="31" fill="#10b981"/>
+  <ellipse cx="40" cy="65" rx="15" ry="23" fill="#34d399"/>
+  <ellipse cx="40" cy="65" rx="9" ry="15" fill="#6ee7b7"/>
+  <ellipse cx="40" cy="65" rx="4.5" ry="8" fill="#ecfdf5"/>
+  <!-- Crisp cel orbital arc highlights -->
+  <path d="M24 56 Q27 40 39 38" fill="none" stroke="#ecfdf5" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M56 74 Q53 89 41 91" fill="none" stroke="#d1fae5" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Glowing threshold -->
+  <rect x="4" y="96" width="72" height="6" rx="1" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+  <rect x="16" y="96" width="48" height="4" fill="#34d399"/>
+</svg>

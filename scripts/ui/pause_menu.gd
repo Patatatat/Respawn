@@ -17,6 +17,8 @@ var _mute_btn: Button
 var _reduced_motion: bool = false
 var _muted: bool = false
 
+const TEX_LOGO: Texture2D = preload("res://assets/ui/logo_respawn.svg")
+
 
 func _ready() -> void:
 	layer = 10
@@ -76,12 +78,24 @@ func _build_ui() -> void:
 	vbox.add_theme_constant_override("separation", 10)
 	panel.add_child(vbox)
 
+	var title_row: HBoxContainer = HBoxContainer.new()
+	title_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	title_row.add_theme_constant_override("separation", 10)
+	vbox.add_child(title_row)
+
+	var logo: TextureRect = TextureRect.new()
+	logo.texture = TEX_LOGO
+	logo.custom_minimum_size = Vector2(36, 36)
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	title_row.add_child(logo)
+
 	var title: Label = Label.new()
 	title.text = "PAUSED"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color", Color("#f8fafc"))
 	title.add_theme_font_size_override("font_size", 24)
-	vbox.add_child(title)
+	title_row.add_child(title)
 
 	var sub: Label = Label.new()
 	sub.text = "Use Arrow Keys / Tab + Enter to navigate"
