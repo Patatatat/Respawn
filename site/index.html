@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Respawn — Cooperative Echo Platformer (Godot 4)</title>
+  <meta name="description" content="Respawn is an open-source 2D action-puzzle platformer built in Godot 4.8 where every death records an echo of your previous run.">
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="./">
+        <img src="./assets/logo.svg" alt="" width="34" height="34">
+        <span>RESPAWN</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Architecture</a>
+        <a href="#visual-directions">Art Directions</a>
+        <a href="#quickstart">Run Locally</a>
+        <a class="btn btn-small" href="https://github.com/Patatatat/Respawn">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">Open Source · Godot 4.8 · MIT License</span>
+        <h1>Every death creates an <span>echo</span> of your past self.</h1>
+        <p class="hero-copy">
+          <strong>Respawn</strong> is a compact 2D action-puzzle platformer where failed attempts are not wasted — they replay on a fixed 60&nbsp;Hz simulation tick as translucent echoes that hold pressure plates, trigger timed relays, and cooperate with your live run.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Patatatat/Respawn">View Source on GitHub</a>
+          <a class="btn" href="#quickstart">Run in Godot 4.8</a>
+          <a class="btn" href="https://github.com/Patatatat/Respawn/blob/main/Respawn.md">Read Project Brief</a>
+        </div>
+
+        <div class="demo-card" aria-label="Interactive schematic of Chamber 01">
+          <div class="demo-header">
+            <span class="demo-title">Chamber 01 Interactive Schematic (Graybox MVP Concept — Not a Web Game Build)</span>
+            <div class="demo-controls">
+              <button id="demo-play-btn" class="btn btn-small" type="button" aria-pressed="false">Pause Demo</button>
+              <button id="reduced-motion-btn" class="btn btn-small" type="button" aria-pressed="false">Motion: Full</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="echo-demo-canvas" width="960" height="360" aria-label="Animated schematic showing Echo E1 holding Plate A, Echo E2 holding Plate B, and the live player activating the center relay and reaching the exit portal."></canvas>
+          </div>
+          <div class="demo-caption">
+            <span id="demo-phase-label" aria-live="polite">Step 1: E1 holds Plate A so Gate A opens for E2 and LIVE.</span>
+            <span class="legend-row">
+              <span><span class="dot" style="background:#f8fafc;border:1px solid #38bdf8"></span>Live Player</span>
+              <span><span class="dot" style="background:#2dd4bf"></span>Echo E1</span>
+              <span><span class="dot" style="background:#a78bfa"></span>Echo E2</span>
+              <span><span class="dot" style="background:#10b981"></span>Exit / Relay</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="container">
+        <h2>Core Gameplay Loop</h2>
+        <p class="section-intro">
+          Built around one crisp, reliable puzzle mechanic validated in a playable graybox chamber before expanding content or committing final art.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-num">01 / RECORD</span>
+            <h3>Every Attempt Is Captured</h3>
+            <p>Press <code>K</code> (or hit a hazard) to end your run. Your quantized movement, jumps, and interact inputs are captured at a fixed 60&nbsp;Hz tick alongside semantic events.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">02 / COOPERATE</span>
+            <h3>Past Runs Become Allies</h3>
+            <p>Up to three overlapping echoes (<code>E1–E3</code>) replay simultaneously, pass through each other and the live player safely, ignore spikes, and never recursively spawn new echoes.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">03 / ESCAPE</span>
+            <h3>Power the Chamber</h3>
+            <p>Hold pressure plates with echoes, trigger the timed relay switch with either a live player or an echo, and reach the emerald exit portal—with instant <code>R</code>/<code>C</code> resets.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2>Deterministic Design &amp; Verification</h2>
+        <p class="section-intro">
+          No telemetry, no paid APIs, no external asset blobs—clean modular GDScript tested headlessly directly inside Godot 4.8.
+        </p>
+
+        <div class="status-pills" aria-label="Automated test results">
+          <span class="pill pill-pass">Unit Tests: 122 passed, 0 failed</span>
+          <span class="pill pill-pass">Headless Physics E2E: 30 passed, 0 failed</span>
+          <span class="pill">Godot 4.8.stable · GL Compatibility</span>
+          <span class="pill">Zero External Dependencies</span>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Shared Fixed-Tick Motor</h3>
+            <p>Both <code>Player</code> and <code>Echo</code> share <code>CharacterMotor</code> with integer tick counters for coyote time and jump buffering, stepped explicitly by <code>LevelController</code> to eliminate node-order drift.</p>
+          </article>
+          <article class="card">
+            <h3>Validated Recording Data</h3>
+            <p><code>InputFrame</code> and <code>RunRecording</code> strictly validate types, finite numbers, tick bounds, and semantic events on import, returning clear error messages for malformed inputs.</p>
+          </article>
+          <article class="card">
+            <h3>Drift Detection &amp; Safe Failure</h3>
+            <p>Echoes monitor Euclidean drift each tick against their recorded trajectory. Deviations above 24&nbsp;px flag <code>DESYNC</code> visually and in <code>F3</code> telemetry. Completed echoes release pressure plates automatically.</p>
+          </article>
+          <article class="card">
+            <h3>Accessibility &amp; Original Audio</h3>
+            <p>Includes keyboard-navigable menus with high-contrast focus states, dismissible tutorial (<code>H</code>), Reduced Motion toggle, and runtime-synthesized 16-bit PCM sound effects with mute support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="visual-directions">
+      <div class="container">
+        <h2>Three Proposed Art Directions</h2>
+        <p class="section-intro">
+          The current build intentionally uses readable placeholder graybox geometry while awaiting final art selection via PlanVisual.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="swatch-row" aria-hidden="true">
+              <span class="swatch" style="background:#e2e8f0"></span>
+              <span class="swatch" style="background:#0284c7"></span>
+              <span class="swatch" style="background:#f59e0b"></span>
+              <span class="swatch" style="background:#10b981"></span>
+            </div>
+            <h3>Option A — Calibration Facility</h3>
+            <p>Bright ceramic test panels, cobalt glass conduits, amber caution stripes, and crisp holographic echo projections with scanlines.</p>
+          </article>
+          <article class="card">
+            <div class="swatch-row" aria-hidden="true">
+              <span class="swatch" style="background:#2c3e35"></span>
+              <span class="swatch" style="background:#b45309"></span>
+              <span class="swatch" style="background:#fef3c7"></span>
+              <span class="swatch" style="background:#2dd4bf"></span>
+            </div>
+            <h3>Option B — Chronos Simulation Vault</h3>
+            <p>Weathered moss-slate stone, oxidized brass machinery, warm lantern silhouettes, and translucent spirit echoes marked with roman numerals.</p>
+          </article>
+          <article class="card">
+            <div class="swatch-row" aria-hidden="true">
+              <span class="swatch" style="background:#090d16"></span>
+              <span class="swatch" style="background:#22d3ee"></span>
+              <span class="swatch" style="background:#f43f5e"></span>
+              <span class="swatch" style="background:#a3e635"></span>
+            </div>
+            <h3>Option C — Neon Wireframe</h3>
+            <p>High-contrast obsidian void with electric vector outlines, hollow double-stroked echo rings, and razor-sharp monoline HUD glyphs.</p>
+          </article>
+        </div>
+        <p class="pending-note">
+          <strong>Status: Pending User Selection.</strong> PlanVisual MCP (<code>https://planitvisually.com/mcp</code>) was not connected during initial setup, so no art direction has been committed on your behalf. Connection instructions and full proposals are documented in <a href="https://github.com/Patatatat/Respawn/blob/main/docs/design-decisions.md"><code>docs/design-decisions.md</code></a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="container">
+        <h2>Run Locally &amp; Controls</h2>
+        <p class="section-intro">
+          Clone the repository and open <code>project.godot</code> in <strong>Godot 4.8</strong>. Prebuilt downloadable binaries are intentionally deferred until desktop exports are tested on their target platforms.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Launch &amp; Test Commands</h3>
+            <pre><code>git clone https://github.com/Patatatat/Respawn.git
+cd Respawn
+
+# Launch the game in Godot 4.8
+godot --path .
+
+# Run pure unit tests (122 assertions)
+godot --headless --path . --script res://tests/run_unit_tests.gd
+
+# Run real-physics E2E smoke test (30 assertions)
+godot --headless --path . --fixed-fps 60 res://tests/e2e_smoke_test.tscn</code></pre>
+          </div>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Action</th>
+                  <th scope="col">Keys</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Move Left / Right</td><td><code>A</code> / <code>D</code> or <code>←</code> / <code>→</code></td></tr>
+                <tr><td>Jump</td><td><code>Space</code>, <code>W</code>, or <code>↑</code></td></tr>
+                <tr><td>Interact (Relay)</td><td><code>E</code>, <code>F</code>, or <code>Enter</code></td></tr>
+                <tr><td>Sacrifice (Record Echo)</td><td><code>K</code> or <code>Backspace</code></td></tr>
+                <tr><td>Restart Attempt (Keep Echoes)</td><td><code>R</code></td></tr>
+                <tr><td>Clear All Echoes</td><td><code>C</code></td></tr>
+                <tr><td>Tutorial / Debug / Pause</td><td><code>H</code> / <code>F3</code> / <code>Esc</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span><strong>Respawn</strong> — MIT Licensed Open Source Project · No telemetry or tracking.</span>
+      <span>
+        <a href="https://github.com/Patatatat/Respawn">Repository</a> ·
+        <a href="https://github.com/Patatatat/Respawn/blob/main/docs/determinism-and-architecture.md">Architecture</a> ·
+        <a href="https://github.com/Patatatat/Respawn/blob/main/LICENSE">License</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
