@@ -2,9 +2,10 @@
 
 ## Status
 
-- **Selected Art Direction**: **Pending User Selection** (do not commit final art assets until chosen)
+- **Base Art Direction**: **Option A — Bright Sci-Fi Calibration Facility** *(selected by user)*
+- **Rendering Style Pass (`scifi_style_pass`)**: **Option A1 — Crisp Cel-Shaded Vector Lab** *(picked by user on PlanVisual board; plan kept open for final confirmation after viewing the newly attached A1 & A2 style sheets before generating production Godot assets)*
 - **Current Build Visuals**: Clean, clearly marked graybox / procedural placeholder geometry
-- **PlanVisual Integration**: **Connected** — Live board ready for your pick and feedback: https://planitvisually.com/b/respawn
+- **PlanVisual Integration**: **Connected** — Live board ready for your sub-option pick and feedback: https://planitvisually.com/b/respawn
 
 ---
 
@@ -12,17 +13,41 @@
 
 - **Board URL**: https://planitvisually.com/b/respawn
 - **Board ID**: `respawn`
-- **Decision Key**: `art_direction`
-- **Options Posted With Concept Mockups**:
-  - `opt_scifi_lab` + `img_scifi_lab` — Option A: Bright Sci-Fi Calibration Facility *(recommended)*
-  - `opt_chronos_vault` + `img_chronos_vault` — Option B: Ruined Chronos Simulation Vault
-  - `opt_neon_wireframe` + `img_neon_wireframe` — Option C: Minimalist High-Contrast Neon Wireframe
+- **Top-Level Decision Key**: `art_direction` — **Option A (`opt_scifi_lab`) selected by user**
+  - `opt_scifi_lab` + `img_scifi_lab` — Option A: Bright Sci-Fi Calibration Facility *(selected base direction)*
+  - `opt_chronos_vault` + `img_chronos_vault` — Option B: Ruined Chronos Simulation Vault *(preserved alternative)*
+  - `opt_neon_wireframe` + `img_neon_wireframe` — Option C: Minimalist High-Contrast Neon Wireframe *(preserved alternative)*
+- **Active Sub-Decision Key (`scifi_style_pass`, under `opt_scifi_lab`)** — **Option A1 (`opt_a1_cel_vector`) picked by user — plan kept open awaiting final confirmation**:
+  - `opt_a1_cel_vector` + `img_a1_cel_vector` — Option A1: Crisp Cel-Shaded Vector Lab *(picked by user; recommended)*
+  - `opt_a2_pixel_art` + `img_a2_pixel_art` — Option A2: High-Craft 32px Sci-Fi Pixel Art *(preserved alternative)*
+  - `opt_a3_painted_lit` + `img_a3_painted_lit` — Option A3: Soft-Shaded Frosted Glass & Bloom Lab *(preserved alternative)*
 
-No option has been picked on your behalf. Once you select an option or leave notes/drawings on the board, the chosen direction and rationale will be recorded here while keeping rejected alternatives preserved on the PlanVisual board.
+You picked Option A1 on the PlanVisual board (which arrived right before the A1 and A2 style-sheet images finished attaching). The PlanVisual plan remains open so you can review all three attached variant sheets (`img_a1_cel_vector`, `img_a2_pixel_art`, `img_a3_painted_lit`) and confirm before we close the plan and generate production Godot assets.
 
 ---
 
-## Three Proposed Visual Directions (Awaiting User Choice)
+## Option A Rendering-Style Sub-Options (Active Decision: `scifi_style_pass`)
+
+All three variants build directly on **Option A — Bright Sci-Fi Calibration Facility** (`#e2e8f0` ceramic panels, cobalt glass conduits `#0284c7`, amber caution stripes `#f59e0b`, emerald exits `#10b981`, red-orange plasma hazards, dark articulated runner with cyan visor, and distinct per-slot holographic echoes).
+
+### Option A1 — Crisp Cel-Shaded Vector Lab *(Recommended)*
+- **Visual Treatment**: Razor-clean flat/cel-shaded vector shapes with crisp outlines, modular beveled panels, and instant silhouette separation at any resolution.
+- **Echoes & HUD**: Solid charcoal live runner vs. translucent scanline holographic echoes (`E1` cyan, `E2` violet), crisp monospaced/flat HUD iconography (`REC`, `E1`, `E2`, plate/relay/hazard glyphs), and bold split-`R` geometric logo mark.
+- **Production Fit**: Scales cleanly across 720p/1080p/4K with low GPU overhead in Godot 4.8 GL Compatibility.
+
+### Option A2 — High-Craft 32px Sci-Fi Pixel Art
+- **Visual Treatment**: Crisp 32×32 modular ceramic lab tileset with hand-placed dithering, recessed conduits, glowing barrier pillars, and subtle blueprint framing.
+- **Echoes & HUD**: 4× zoom pixel-art runner and `E1`/`E2` echo sprites, retro-modern pixel HUD tiles (`REC` timer, `E1`/`E2` slots, switch, spikes, conduit, wall), and crisp split-`R` pixel badge. *(Note: the concept sheet's bottom-right `PORTAL` icon slot depicts a green pixel key, while the gameplay slice shows the full emerald EXIT portal.)*
+- **Production Fit**: High charm and crisp integer-scaled clarity; requires tight pixel-grid discipline across animations and UI.
+
+### Option A3 — Soft-Shaded Frosted Glass & Bloom Lab
+- **Visual Treatment**: Softly shaded ceramic architecture with frosted-glass depth layers, ambient volumetric light shafts, gentle bloom around conduits/exits, and rich atmospheric separation.
+- **Echoes & HUD**: Grounded softly lit runner with diffused rim lighting vs. luminous holographic echoes (`E1` cyan, `E2` violet) and frosted-glass HUD panels.
+- **Production Fit**: Polished modern indie look; needs careful bloom/glow tuning to keep GL Compatibility performance fast and respect Reduced Motion / contrast needs.
+
+---
+
+## Initial Visual Directions (Base Choice Recorded)
 
 These three directions are intentionally distinct in tone, palette, silhouette, and rendering style. Preserving all options here ensures rejected paths remain documented alongside the final choice.
 
